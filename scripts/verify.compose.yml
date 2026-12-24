@@ -1,0 +1,24 @@
+# Ambiente descartável do scripts/verify.sh: um sshd de verdade e um runner que
+# enxerga só ele. Nenhuma porta é publicada no host, então o verify não disputa a
+# 2222 com o docker-compose.yml nem consegue alcançar outro servidor SSH em 127.0.0.1.
+services:
+  sshd:
+    # Mesmo digest do .github/workflows/ci.yml. Atualizar os dois juntos.
+    image: ghcr.io/linuxserver/openssh-server@sha256:96b9a4d3b5106746d08d43a6911650d4d21f7d5c7f2ac9660e792bdb5e63157c
+    environment:
+      USER_NAME: test
+      PASSWORD_ACCESS: "true"
+      USER_PASSWORD: secret
+      SUDO_ACCESS: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 2222 || exit 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+  runner:
+    image: node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+    network_mode: service:sshd
+    working_dir: /work
+    volumes:
+      - ..:/src:ro
+    command: ["sleep", "3600"]

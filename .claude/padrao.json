@@ -1,0 +1,17 @@
+{
+  "versao": 1,
+  "aplicado": "2026-12-24",
+  "preset": "medio",
+  "linear": {"time": "LAB", "projeto": "ssh-mcp", "id": "35058b37-21ef-4820-ad27-add023a7012a"},
+  "modulos": [],
+  "pendencias": [
+    "Confirmar o que foi marcado como (inferido, confirmar) em docs/PRODUCT.md e docs/SECURITY.md",
+    "LAB-80: merge na main não atualiza instâncias em execução (deploy manual)",
+    "SECURITY.md da raiz diz que só a 1.5.x recebe correção, mas o pacote é 2.0.0",
+    "CONTRIBUTING.md diz que src/index.ts é o servidor inteiro, mas src/ tem 6 arquivos",
+    "README não documenta as tools tunnel_open, tunnel_list, tunnel_close nem --disableTunnel",
+    "src/index.ts tem ~1575 linhas e usa any (viola os padrões de código)",
+    "Sem lint nem formatter. Log em texto puro, não em JSON estruturado",
+    "package-lock.json tem semver com ReDoS (GHSA-rfgr-cjwv-66j6, dev)"
+  ]
+}
